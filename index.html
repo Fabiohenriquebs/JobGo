@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Jobgo - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #1c1f26;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 350px;
+      background: #2a2f3a;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    .tipo {
+      display: flex;
+      margin-top: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .tipo button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      background: #444;
+      color: white;
+      transition: 0.2s;
+    }
+
+    .ativo {
+      background: orange !important;
+      color: black;
+    }
+
+    button.main {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, orange, #8b0000);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button.main:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🚀 Jobgo</h1>
+
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="senha" placeholder="Senha">
+
+  <!-- 🔥 BOTÕES -->
+  <div class="tipo">
+    <button id="btnCliente" class="ativo" onclick="selecionarTipo('cliente')">Cliente</button>
+    <button id="btnProf" onclick="selecionarTipo('profissional')">Profissional</button>
+  </div>
+
+  <button class="main" onclick="cadastrar()">Cadastrar</button>
+  <button class="main" onclick="login()">Entrar</button>
+</div>
+
+<!-- 🔥 SCRIPT DO TIPO -->
+<script>
+let tipoSelecionado = "cliente";
+
+function selecionarTipo(tipo) {
+  tipoSelecionado = tipo;
+
+  document.getElementById("btnCliente").classList.remove("ativo");
+  document.getElementById("btnProf").classList.remove("ativo");
+
+  if (tipo === "cliente") {
+    document.getElementById("btnCliente").classList.add("ativo");
+  } else {
+    document.getElementById("btnProf").classList.add("ativo");
+  }
+}
+</script>
+
+<!-- 🔥 FIREBASE -->
+<script type="module" src="authservice.js"></script>
+
+</body>
+</html>

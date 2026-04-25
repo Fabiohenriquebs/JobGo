@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Jobgo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #1c1f26;
+      color: white;
+      margin: 0;
+    }
+
+    header {
+      background: linear-gradient(90deg, orange, #8b0000);
+      padding: 15px;
+      text-align: center;
+    }
+
+    .menu {
+      display: flex;
+      justify-content: space-around;
+      background: #2a2f3a;
+      padding: 10px;
+    }
+
+    .menu button {
+      background: none;
+      border: none;
+      color: white;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .card {
+      background: #2a2f3a;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      background: orange;
+      color: white;
+    }
+
+    .logout {
+      background: #8b0000;
+    }
+
+    .page {
+      display: none;
+    }
+  </style>
+</head>
+
+<body style="display:none;">
+
+<header>Jobgo</header>
+<p style="opacity:0.7;font-size:13px;">
+  Cliente cria | Profissional executa | Avaliação final ⭐
+</p>
+<div class="menu">
+  <button onclick="mostrar('home')">Home</button>
+  <button onclick="mostrar('criar')">Criar</button>
+  <button onclick="mostrar('buscar')">Buscar</button>
+  <button onclick="mostrar('meus')">Meus</button>
+</div>
+
+<div class="container">
+
+  <div id="home" class="page" style="display:block;">
+    <h3 id="boasVindas"></h3>
+  </div>
+
+  <!-- CRIAR -->
+  <div id="criar" class="page">
+    <input id="descricao" placeholder="Descreva o serviço">
+    <button onclick="criarServicoUI()">Criar Serviço</button>
+  </div>
+
+  <!-- BUSCAR -->
+  <div id="buscar" class="page">
+    <h4>Serviços disponíveis</h4>
+    <div id="listaServicos"></div>
+  </div>
+
+  <!-- MEUS -->
+  <div id="meus" class="page">
+    <h4>Meus serviços</h4>
+    <div id="meusServicos"></div>
+  </div>
+
+  <button class="logout" onclick="logout()">Sair</button>
+
+</div>
+
+<script>
+function mostrar(pagina) {
+  document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+  document.getElementById(pagina).style.display = "block";
+}
+</script>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
